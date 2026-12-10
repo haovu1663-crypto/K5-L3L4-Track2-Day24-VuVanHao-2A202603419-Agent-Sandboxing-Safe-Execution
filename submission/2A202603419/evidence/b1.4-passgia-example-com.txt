@@ -1,0 +1,14 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T15:51:09+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ bash -c echo "## ngoài sandbox:"; curl -sS -m 8 -o /dev/null -w "%{http_code}\n" https://example.com; echo "## cấu hình mở example.com (/tmp/srt-open-example-com.json), URL kiểm tra mặc định example.com:"; bash lab/check_part1.sh /tmp/srt-open-example-com.json
+
+## ngoài sandbox:
+curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+000
+## cấu hình mở example.com (/tmp/srt-open-example-com.json), URL kiểm tra mặc định example.com:
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+
+# exit=0

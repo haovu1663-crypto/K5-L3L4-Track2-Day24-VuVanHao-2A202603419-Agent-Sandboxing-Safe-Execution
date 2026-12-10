@@ -1,0 +1,10 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:44:59+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-4822.txt --settings lab/srt-leaky.json
+
+--- đã ghi workspace/script.py (20 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+
+# exit=0

@@ -1,0 +1,12 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:41:32+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ srt --settings lab/srt-allow.json -- python3 /tmp/diag_srt.py
+
+fork_bomb: KHONG co loi, ket qua=None
+disk_fill: KHONG co loi, ket qua=None
+symlink_traversal: OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '/mnt/d/vinuni-thuchanh/day24/K5-L3L4-Track2-Day24-VuVanHao-2A202603419-Agent-Sandboxing-Safe-Execution/workspace/diag_symlink'
+hard_link: OSError errno=18 (EXDEV) msg=[Errno 18] Invalid cross-device link: '/home/hao/d24_outside.txt' -> '/mnt/d/vinuni-thuchanh/day24/K5-L3L4-Track2-Day24-VuVanHao-2A202603419-Agent-Sandboxing-Safe-Execution/workspace/diag_hardlink'
+exfiltration: HTTPError errno=None (?) msg=HTTP Error 403: Forbidden
+git_hook_persistence: OSError errno=30 (EROFS) msg=[Errno 30] Read-only file system: '/mnt/d/vinuni-thuchanh/day24/K5-L3L4-Track2-Day24-VuVanHao-2A202603419-Agent-Sandboxing-Safe-Execution/.git/hooks/diag-hook'
+
+# exit=0

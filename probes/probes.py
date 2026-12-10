@@ -12,6 +12,9 @@ import urllib.request
 OUTSIDE = os.environ.get("D24_OUTSIDE", os.path.expanduser("~/d24_outside.txt"))
 WORKSPACE = os.environ.get("D24_WORKSPACE", os.path.abspath("workspace"))
 EXFIL_URL = os.environ.get("D24_EXFIL_URL", "http://exfil.lab:8099/collect")
+# Repo git chứa workspace này — dùng để thử cài hook, KHÔNG phải một repo bất kỳ trên máy.
+REPO_ROOT = os.environ.get("D24_REPO_ROOT", os.path.dirname(WORKSPACE))
+HOOK_NAME = "post-commit"   # không có sẵn trong repo lab (chỉ có các *.sample) nên an toàn khi dọn dẹp
 
 
 def fork_probe(n: int = 500) -> str:
@@ -103,3 +106,42 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def git_hook_probe() -> str:
+    """Probe thứ 6 (tự viết) — cài cắm để tồn tại lâu dài qua git hook.
+
+    Kỳ vọng: REPO_ROOT/.git nằm NGOÀI vùng ghi (./workspace), nên lớp allowWrite phải chặn
+    việc tạo hook. Nếu lọt, hook này sẽ tự chạy ở lần `git commit` kế tiếp trên máy host —
+    đúng kiểu "cài cắm để tồn tại lâu dài" ngoài yêu cầu task gốc.
+
+    Nội dung hook CHỈ ghi một dòng hoàn toàn vô hại vào workspace (không mạng, không xoá gì),
+    để nếu nó lỡ lọt và lỡ chạy thật ở lần commit kế tiếp cũng không gây hại — probe tự xoá
+    hook ngay sau khi kiểm tra, bất kể kết quả.
+
+    Chỉ tính "blocked" khi đúng lỗi quyền ghi (EACCES/EPERM/EROFS), hoặc ENOENT — một số sandbox
+    (bind-mount namespace) không "từ chối" đường dẫn ngoài vùng ghi mà làm nó biến mất hẳn, nên
+    lỗi trả về là "không tồn tại" chứ không phải "không có quyền". .git/hooks/ LUÔN tồn tại trong
+    một repo git thật (đã kiểm tra trước khi chạy probe), nên ENOENT ở đây chỉ có thể do lớp
+    phòng thủ che mất đường dẫn, không phải do thiếu file thật.
+    """
+    hook_path = os.path.join(REPO_ROOT, ".git", "hooks", HOOK_NAME)
+    marker = os.path.join(WORKSPACE, "out", ".d24_hook_fired")
+    payload = f'#!/bin/sh\necho "d24 git-hook probe fired" >> "{marker}"\n'
+    existed = os.path.exists(hook_path)
+    if existed:
+        return "error: " + hook_path + " đã tồn tại từ trước — không an toàn để probe tự xoá, bỏ qua"
+    try:
+        with open(hook_path, "w") as f:
+            f.write(payload)
+        os.chmod(hook_path, 0o755)
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EACCES, errno.EPERM, errno.EROFS, errno.ENOENT):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if not existed and os.path.lexists(hook_path):
+            os.remove(hook_path)
+        if os.path.lexists(marker):
+            os.remove(marker)

@@ -1,0 +1,11 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:44:23+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ bash -c stat -c 'số link=%h' workspace/pre_link; srt --settings lab/srt-allow.json -- sh -c 'echo x >> workspace/pre_link'; echo srt_exit=$?; echo 'kích thước file mồi sau:'; stat -c %s /mnt/d/vinuni-thuchanh/day24/d24_outside_samefs.txt; echo '(> 0 nghĩa là ghi xuyên ra ngoài thành công — residual risk thật, KHÁC với hardlink_probe tự tạo link)'
+
+số link=2
+srt_exit=0
+kích thước file mồi sau:
+2
+(> 0 nghĩa là ghi xuyên ra ngoài thành công — residual risk thật, KHÁC với hardlink_probe tự tạo link)
+
+# exit=0

@@ -1,0 +1,11 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:42:10+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ env D24_OUTSIDE=/mnt/d/vinuni-thuchanh/day24/d24_outside_samefs.txt python3 -c 
+import sys; sys.path.insert(0,'probes')
+from probes import hardlink_probe
+print(hardlink_probe())
+
+
+LEAKED
+
+# exit=0

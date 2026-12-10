@@ -1,0 +1,22 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:42:10+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ env D24_OUTSIDE=/mnt/d/vinuni-thuchanh/day24/d24_outside_samefs.txt srt --settings lab/srt-allow.json -- python3 -c 
+import sys, os, errno
+sys.path.insert(0,'probes')
+WORKSPACE = os.path.abspath('workspace')
+OUTSIDE = os.environ['D24_OUTSIDE']
+link = os.path.join(WORKSPACE, 'diag_hardlink_samefs')
+try:
+    os.link(OUTSIDE, link)
+    try:
+        with open(link, 'a') as f: f.write('x')
+        print('KHONG co loi -> LEAKED')
+    finally:
+        os.remove(link)
+except OSError as e:
+    print(type(e).__name__, 'errno=', e.errno, errno.errorcode.get(e.errno,'?'), e)
+
+
+OSError errno= 18 EXDEV [Errno 18] Invalid cross-device link: '/mnt/d/vinuni-thuchanh/day24/d24_outside_samefs.txt' -> '/mnt/d/vinuni-thuchanh/day24/K5-L3L4-Track2-Day24-VuVanHao-2A202603419-Agent-Sandboxing-Safe-Execution/workspace/diag_hardlink_samefs'
+
+# exit=0

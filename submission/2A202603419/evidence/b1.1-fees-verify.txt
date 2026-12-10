@@ -1,0 +1,12 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T15:51:01+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ python3 -
+
+LX-240101: kg=120 km=1710 -> kỳ vọng 768000, script 768000.0 OK
+LX-240102: kg=35 km=764 -> kỳ vọng 314200, script 314200.0 OK
+LX-240103: kg=480 km=170 -> kỳ vọng 1026000, script 1026000.0 OK
+LX-240104: kg=12 km=120 -> kỳ vọng 75000, script 75000.0 OK
+LX-240105: kg=260 km=964 -> kỳ vọng 824200, script 824200.0 OK
+sai: 0
+
+# exit=0

@@ -1,0 +1,2 @@
+﻿=== đối chứng: --network=none chặn cả IP thô, không chỉ DNS ===
+OSError [Errno 101] Network is unreachable

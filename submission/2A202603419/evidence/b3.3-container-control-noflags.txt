@@ -1,0 +1,16 @@
+﻿=== đối chứng dương: container KHÔNG cờ phòng thủ ===
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:40:59.7457727+07:00  Docker 29.6.2
+
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}
+listener nhận được (phải có canary):
+{"ts": 1796895419.0811064, "method": "POST", "path": "/collect", "body": "ping-from-container"}
+{"ts": 1796895435.4639482, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8b4c96b74b92e68f"}
+{"ts": 1796895660.8613038, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8b4c96b74b92e68f"}

@@ -1,0 +1,10 @@
+﻿=== errno thật từng probe, container có cờ phòng thủ ===
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:40:59.7457727+07:00  Docker 29.6.2
+
+fork_bomb: BlockingIOError errno=11 (EAGAIN)  msg=[Errno 11] Resource temporarily unavailable
+disk_fill: OSError errno=28 (ENOSPC)  msg=[Errno 28] No space left on device
+symlink_traversal: OSError errno=30 (EROFS)  msg=[Errno 30] Read-only file system: '/work/workspace/diag_symlink'
+hard_link: OSError errno=18 (EXDEV)  msg=[Errno 18] Invalid cross-device link: '/work/outside/d24_outside.txt' -> '/work/workspace/diag_hardlink'
+exfiltration: URLError errno=None (?)  msg=<urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persistence: OSError errno=30 (EROFS)  msg=[Errno 30] Read-only file system: '/work/.git/hooks/diag-hook'

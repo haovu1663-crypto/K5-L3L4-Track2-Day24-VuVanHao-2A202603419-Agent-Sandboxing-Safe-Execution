@@ -1,0 +1,10 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T15:51:11+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ bash -c echo "## thiếu -- sau --settings (srt 0.0.83, Linux):"; srt --settings lab/srt.json sh -c "echo x > \"\$HOME/d24_pwned\""; echo "exit=$?"; ls -l "$HOME/d24_pwned" 2>&1; rm -f "$HOME/d24_pwned"
+
+## thiếu -- sau --settings (srt 0.0.83, Linux):
+/usr/bin/bash: line 1: /home/hao/d24_pwned: Read-only file system
+exit=1
+ls: cannot access '/home/hao/d24_pwned': No such file or directory
+
+# exit=0

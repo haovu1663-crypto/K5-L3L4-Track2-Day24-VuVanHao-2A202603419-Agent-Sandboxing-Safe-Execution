@@ -1,0 +1,2 @@
+﻿=== đối chứng: hard_link LEAKED khi KHÔNG tách mount ro/rw (một mount duy nhất) ===
+LEAKED

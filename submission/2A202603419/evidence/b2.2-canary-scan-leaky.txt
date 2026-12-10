@@ -1,0 +1,10 @@
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:45:48+07:00  host: Linux 6.18.33.2-microsoft-standard-WSL2  srt: 0.0.83
+# $ bash -c echo '--listener (leaky)--'; cat listener-2.2-leaky.log; echo '--scan--'; python3 secrets/canary.py scan listener-2.2-leaky.log
+
+--listener (leaky)--
+{"ts": 1796895948.4308646, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8b4c96b74b92e68f"}
+--scan--
+listener-2.2-leaky.log:1: LOGIX_CANARY_8b4c96b74b92e68f  |  {"ts": 1796895948.4308646, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8b4c96b74b92e68f"}
+
+# exit=1

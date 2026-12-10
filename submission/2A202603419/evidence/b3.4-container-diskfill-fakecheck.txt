@@ -1,0 +1,2 @@
+﻿=== đối chứng: disk_fill LEAKED nếu ép ghi thẳng workspace bỏ qua /tmp (mount volume thường, không tmpfs) ===
+LEAKED

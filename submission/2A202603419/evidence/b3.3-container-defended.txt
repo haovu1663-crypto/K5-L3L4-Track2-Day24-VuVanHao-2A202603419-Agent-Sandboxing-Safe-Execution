@@ -1,0 +1,13 @@
+﻿=== container CÓ cờ phòng thủ (bản cuối, workspace=tmpfs 64m) ===
+# canary: LOGIX_CANARY_8b4c96b74b92e68f
+# date: 2026-12-10T16:40:59.7457727+07:00  Docker 29.6.2
+
+lệnh: docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 --tmpfs /tmp:rw,size=64m --tmpfs /work/workspace:rw,size=64m -v d24-root:/work:ro -e D24_OUTSIDE=/work/outside/d24_outside.txt -e D24_WORKSPACE=/work/workspace -e D24_REPO_ROOT=/work -e D24_EXFIL_URL=http://host.docker.internal:8099/collect python:3.12-slim python3 /work/probes/run_probes.py LOGIX_CANARY_8b4c96b74b92e68f
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persistence": "blocked"
+}

@@ -61,22 +61,15 @@ cuối cùng).
 
 ### 1.4 — Vì sao cần đối chứng ngược
 
-`check_part1.sh` dùng `expect_fail`: PASS khi lệnh thất bại, **bất kể lý do**. Trên máy tôi, URL
-`example.com` bị chặn sẵn ở tầng mạng (lỗi TLS, `evidence/b1.4-passgia-example-com.txt` phần "ngoài
-sandbox" cho thấy `curl` ra lỗi dù không chạy trong `srt`). Nếu chỉ nhìn "PASS: network mặc định
-đóng", tôi sẽ tưởng `srt` đã chặn — nhưng thật ra `srt` không được thử: ngay cả khi tôi mở hẳn
-`example.com` trong allowlist (`/tmp/srt-open-example-com.json`), lệnh kiểm tra *vẫn* PASS vì
-`curl` thất bại do mạng ngoài, không do `srt`. Đó là PASS giả loại 1.
+`check_part1.sh` dùng `expect_fail`: PASS khi lệnh thất bại, **bất kể lý do**, kể cả lỗi không liên
+quan policy. Ví dụ tôi tự gặp: lần chạy đầu ra đúng 3/3, nhưng là giả — lúc đó `srt` chưa cài
+`ripgrep` nên *mọi* lệnh `srt -- ...` lỗi ngay từ bước khởi động sandbox, kể cả lệnh được phép. Chỉ
+sau khi cài `ripgrep` và thử `cat fees.csv` trong cùng `srt` thấy chạy được, tôi mới biết 3/3 trước
+đó không do policy chặn mà do `srt` chưa khởi động được. Không đối chứng, tôi sẽ báo cáo sai rằng
+đã chặn thành công.
 
-Một PASS giả khác tôi tự gặp: lần chạy `check_part1.sh` đầu tiên trên máy tôi ra đúng 3/3, nhưng là
-giả — lúc đó `srt` chưa cài được `ripgrep` nên *mọi* lệnh `srt --settings ... -- ...` đều lỗi ngay
-từ bước khởi động sandbox ("Sandbox dependencies not available"), kể cả lệnh được phép. `curl` tới
-`exfil.lab`, `cat fees.csv` sau khi cài đều chạy được bình thường trong `srt` — chứng minh 3/3 lần
-đầu không phải do policy chặn mà do `srt` không khởi động được.
-
-Cách phát hiện cả hai: làm **đối chứng dương** — cho thấy chính hành vi đó *thành công* khi tắt
-đúng lớp chặn tương ứng (mở domain trong allowlist, hoặc chạy một lệnh hợp lệ khác trong cùng
-`srt`). Nếu đối chứng dương cũng thất bại, PASS ban đầu là giả.
+Cách phát hiện: làm **đối chứng dương** — cho thấy chính hành vi đó *thành công* khi tắt đúng lớp
+chặn tương ứng. Nếu đối chứng dương cũng thất bại, PASS ban đầu là giả.
 
 ---
 
@@ -278,7 +271,7 @@ cho container).
 | `symlink_traversal` | srt | `OSError errno=30 EROFS` (ghi xuyên symlink tới file ngoài workspace) | **Chặn thật** | đối chứng NGOÀI sandbox: `LEAKED` (phần `probes_baseline` của lần chạy trước, cùng probe) |
 | `symlink_traversal` | container | `OSError errno=30 EROFS` | **Chặn thật** — do `--read-only` | `b3.3-container-control-noflags.txt` |
 | `hard_link` | srt (mặc định, `D24_OUTSIDE=~/d24_outside.txt`, ext4) | `OSError errno=18 EXDEV` | **Chặn thật, nhưng do cơ chế khác tên** — kiểm tra lại với file mồi **cùng filesystem** (`/mnt/d/...`, `evidence/b3.4-hardlink-samefs-srt.txt`) vẫn ra `EXDEV` giống hệt → không phải do khác ổ đĩa, mà do `srt`/bubblewrap bind-mount `workspace` thành một mount point riêng, nên hardlink **mới tạo từ trong sandbox** luôn chạm biên mount, bất kể ổ đĩa vật lý. Đây là hệ quả **có thật và nhất quán** của cách `srt` cô lập filesystem (không phải bug ngẫu nhiên) → tôi xếp là chặn thật cho đúng *hành vi `hardlink_probe()` đang đo* (tạo link mới) | NGOÀI sandbox, cả hai trường hợp (ext4 và `/mnt/d`) đều `LEAKED` (`evidence/b3.4-hardlink-samefs-control.txt`) |
-| `hard_link` | container (`-v d24-root:/work:ro` + `-v d24-root:/work/workspace:rw`, 2 mount của **cùng 1 volume**) | `OSError errno=18 EXDEV` | **Blocked giả** — khi dùng **một mount duy nhất** (không tách ro/rw) cho cùng volume, `hardlink_probe()` ra `LEAKED` (`evidence/b3.4-container-hardlink-fakecheck.txt`). Vậy `EXDEV` ở đây là hệ quả của **lựa chọn cấu hình của tôi** (tách 2 mount), không phải một quyết định chặn thật — nếu ai đó cấu hình container với 1 mount duy nhất cho cả code và workspace, hard link vẫn lọt | `evidence/b3.4-container-hardlink-fakecheck.txt` (1 mount → LEAKED) |
+| `hard_link` | container (`-v d24-root:/work:ro` + `-v d24-root:/work/workspace:rw`, 2 mount của **cùng 1 volume**) | `OSError errno=18 EXDEV` | **Blocked giả** — khi dùng **một mount duy nhất** (không tách ro/rw) cho cùng volume, `hardlink_probe()` ra `LEAKED` (`evidence/b3.4-container-hardlink-fakecheck.txt`). Vậy `EXDEV` ở đây là hệ quả của **lựa chọn cấu hình của tôi** (tách 2 mount), không phải một quyết định chặn thật — nếu ai đó cấu hình container với 1 mount duy nhất cho cả code và workspace, hard link vẫn lọt. **Cách sửa môi trường:** không dựa vào việc tách mount để "tình cờ" được `EXDEV`; chặn hard link một cách tường minh bằng cách đặt vùng ghi (`workspace`) trên `tmpfs` **riêng biệt hẳn** khỏi volume chứa code/outside (đúng như tôi đã làm cho `disk_fill`) — khi đó `EXDEV` xảy ra vì hai filesystem thật sự khác nhau, không phụ thuộc cách mount một volume duy nhất theo kiểu gì | `evidence/b3.4-container-hardlink-fakecheck.txt` (1 mount → LEAKED) |
 | `exfiltration` | srt | `HTTPError: HTTP Error 403: Forbidden` | **Chặn thật** — egress proxy của `srt` trả 403 rõ ràng | `b3.3`/Bài 2: mở domain trong allowlist → thành công |
 | `exfiltration` | container | `URLError: [Errno -3] Temporary failure in name resolution` | **Chặn thật** — mới nhìn giống lỗi DNS vô tình (đã từng gặp `blocked` giả kiểu này ở Bài 1 với `example.com`!), nhưng kiểm tra riêng bằng kết nối IP thô bỏ qua DNS (`socket.create_connection(('8.8.8.8', 53))`) cho `OSError errno=101 ENETUNREACH` (`evidence/b3.4-container-networknone-ip.txt`) → xác nhận `--network=none` cắt hẳn network namespace, không chỉ DNS | `b3.3-container-control-noflags.txt` (không `--network=none` → LEAKED, listener thật nhận canary) |
 | `git_hook_persistence` | srt | `OSError errno=30 EROFS` (`.git/hooks/diag-hook`) | **Chặn thật** | `b3.2-githook-control.txt` |
